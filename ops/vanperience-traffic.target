@@ -1,0 +1,8 @@
+[Unit]
+Description=Current official road events, expiry and app delivery
+Requires=vanperience-traffic-state.service vanperience-traffic-expirer.service vanperience-traffic-reader.service
+Wants=vanperience-traffic-collector.timer
+After=vanperience-traffic-state.service
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=Collect current official road events without an AI service
+Requires=vanperience-traffic-state.service
+After=vanperience-traffic-state.service network-online.target
+Wants=network-online.target
+PartOf=vanperience-traffic.target
+
+[Service]
+Type=oneshot
+User=vanperience-traffic
+Group=vanperience-traffic
+WorkingDirectory=/opt/vanperience-traffic/current
+ExecStart=/usr/bin/python3 -B -m traffic.collector --state-dir /run/vanperience-traffic --control-dir /var/lib/vanperience-traffic-policy --source de-be-berlin --source de-nw-works --source lu-cita --source fi-traffic-announcements --source nl-ndw-closures --source fr-dir-events --source es-dgt-incidents --source be-vl-verkeerscentrum --source cy-cynap-events --source it-bz-roadworks --source is-vegagerdin --source es-navarra-incidencias
+TimeoutStartSec=95
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+StateDirectory=vanperience-traffic-policy
+StateDirectoryMode=0700
+ReadWritePaths=/run/vanperience-traffic /var/lib/vanperience-traffic-policy
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+LimitCORE=0
+
+# Only fixed error categories, source IDs and status counts reach the journal.

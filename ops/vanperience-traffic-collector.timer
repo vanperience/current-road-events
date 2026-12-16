@@ -1,0 +1,12 @@
+[Unit]
+Description=Central road-event polling; per-source intervals and validators apply
+PartOf=vanperience-traffic.target
+
+[Timer]
+OnBootSec=5s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=vanperience-traffic-collector.service
+
+[Install]
+WantedBy=vanperience-traffic.target

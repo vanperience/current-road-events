@@ -1,0 +1,13 @@
+[Unit]
+Description=Volatile current road-event state (no event backups)
+PartOf=vanperience-traffic.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=vanperience-traffic
+Group=vanperience-traffic
+RuntimeDirectory=vanperience-traffic
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+ExecStart=/usr/bin/true

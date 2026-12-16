@@ -1,0 +1,22 @@
+[Unit]
+Description=Remove expired road-event records even with the network offline
+Requires=vanperience-traffic-state.service
+After=vanperience-traffic-state.service
+PartOf=vanperience-traffic.target
+
+[Service]
+User=vanperience-traffic
+Group=vanperience-traffic
+WorkingDirectory=/opt/vanperience-traffic/current
+ExecStart=/usr/bin/python3 -B -m traffic.expirer --state-dir /run/vanperience-traffic --source de-be-berlin --source de-nw-works --source lu-cita --source fi-traffic-announcements --source nl-ndw-closures --source fr-dir-events --source es-dgt-incidents --source be-vl-verkeerscentrum --source cy-cynap-events --source it-bz-roadworks --source is-vegagerdin --source es-navarra-incidencias
+Restart=always
+RestartSec=1s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/run/vanperience-traffic
+PrivateTmp=yes
+PrivateNetwork=yes
+MemoryMax=128M
+LimitCORE=0
